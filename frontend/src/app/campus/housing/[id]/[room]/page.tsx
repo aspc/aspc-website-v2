@@ -157,9 +157,7 @@ const RoomPage = () => {
                     </h1>
 
                     <div className="py-4 flex-grow">
-                        {roomReviews &&
-                        roomReviews.averages &&
-                        roomReviews.averages.reviewCount > 0 ? (
+                        {roomReviews && (
                             <>
                                 <div className="mb-6 p-4 bg-gray-50 rounded-lg">
                                     <h4 className="text-lg font-medium mb-3">
@@ -173,95 +171,116 @@ const RoomPage = () => {
                                             )}
                                         </p>
 
-                                        {roomReviews.room.size && (
+                                        {(roomReviews.room.size ?? 0) > 0 && (
                                             <p className="text-gray-600">
                                                 Size: {roomReviews.room.size}{' '}
                                                 sq. ft.
                                             </p>
                                         )}
-                                        <div>
-                                            <p className="text-gray-600">
-                                                Overall
-                                            </p>
-                                            <div className="flex items-center">
-                                                <StarRating
-                                                    rating={
-                                                        roomReviews.averages
-                                                            .overallAverage
-                                                    }
-                                                />
-                                                <span className="ml-2">
-                                                    {roomReviews.averages.overallAverage.toFixed(
-                                                        1
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <p className="text-gray-600">
-                                                Quiet
-                                            </p>
-                                            <div className="flex items-center">
-                                                <StarRating
-                                                    rating={
-                                                        roomReviews.averages
-                                                            .quietAverage
-                                                    }
-                                                />
-                                                <span className="ml-2">
-                                                    {roomReviews.averages.quietAverage.toFixed(
-                                                        1
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <p className="text-gray-600">
-                                                Layout
-                                            </p>
-                                            <div className="flex items-center">
-                                                <StarRating
-                                                    rating={
-                                                        roomReviews.averages
-                                                            .layoutAverage
-                                                    }
-                                                />
-                                                <span className="ml-2">
-                                                    {roomReviews.averages.layoutAverage.toFixed(
-                                                        1
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <p className="text-gray-600">
-                                                Temperature
-                                            </p>
-                                            <div className="flex items-center">
-                                                <StarRating
-                                                    rating={
-                                                        roomReviews.averages
-                                                            .temperatureAverage
-                                                    }
-                                                />
-                                                <span className="ml-2">
-                                                    {roomReviews.averages.temperatureAverage.toFixed(
-                                                        1
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </div>
                                     </div>
-                                    <p className="text-gray-500 mt-3">
-                                        Based on{' '}
-                                        {roomReviews.averages.reviewCount}{' '}
-                                        review
-                                        {roomReviews.averages.reviewCount !== 1
-                                            ? 's'
-                                            : ''}
-                                    </p>
-                                </div>
 
+                                    {roomReviews.averages.reviewCount > 0 && (
+                                        <>
+                                            <div className="grid grid-cols-2 gap-4 mt-4">
+                                                <div>
+                                                    <p className="text-gray-600">
+                                                        Overall
+                                                    </p>
+                                                    <div className="flex items-center">
+                                                        <StarRating
+                                                            rating={
+                                                                roomReviews
+                                                                    .averages
+                                                                    .overallAverage
+                                                            }
+                                                        />
+                                                        <span className="ml-2">
+                                                            {roomReviews.averages.overallAverage.toFixed(
+                                                                1
+                                                            )}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <p className="text-gray-600">
+                                                        Quiet
+                                                    </p>
+                                                    <div className="flex items-center">
+                                                        <StarRating
+                                                            rating={
+                                                                roomReviews
+                                                                    .averages
+                                                                    .quietAverage
+                                                            }
+                                                        />
+                                                        <span className="ml-2">
+                                                            {roomReviews.averages.quietAverage.toFixed(
+                                                                1
+                                                            )}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <p className="text-gray-600">
+                                                        Layout
+                                                    </p>
+                                                    <div className="flex items-center">
+                                                        <StarRating
+                                                            rating={
+                                                                roomReviews
+                                                                    .averages
+                                                                    .layoutAverage
+                                                            }
+                                                        />
+                                                        <span className="ml-2">
+                                                            {roomReviews.averages.layoutAverage.toFixed(
+                                                                1
+                                                            )}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <p className="text-gray-600">
+                                                        Temperature
+                                                    </p>
+                                                    <div className="flex items-center">
+                                                        <StarRating
+                                                            rating={
+                                                                roomReviews
+                                                                    .averages
+                                                                    .temperatureAverage
+                                                            }
+                                                        />
+                                                        <span className="ml-2">
+                                                            {roomReviews.averages.temperatureAverage.toFixed(
+                                                                1
+                                                            )}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p className="text-gray-500 mt-3">
+                                                Based on{' '}
+                                                {
+                                                    roomReviews.averages
+                                                        .reviewCount
+                                                }{' '}
+                                                review
+                                                {roomReviews.averages
+                                                    .reviewCount !== 1
+                                                    ? 's'
+                                                    : ''}
+                                            </p>
+                                        </>
+                                    )}
+                                </div>
+                            </>
+                        )}
+
+                        {roomReviews &&
+                        roomReviews.averages &&
+                        roomReviews.averages.reviewCount > 0 ? (
+                            <>
                                 <div className="py-4">
                                     <hr className="border-t border-gray-300" />
                                 </div>
